@@ -558,7 +558,7 @@ object Form1: TForm1
     Height = 25
     Top = 288
     Width = 75
-    Caption = 'Clear results'
+    Caption = 'Clear all'
     TabOrder = 4
     OnClick = ClearAllButtonClick
   end
