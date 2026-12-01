@@ -21,6 +21,8 @@ type
     class operator =(a, b: TFrequencyPair): boolean;
   end;
 
+  TFrequencyPairList = specialize TFPGList<TFrequencyPair>;
+
   { TForm1 }
 
   TForm1 = class(TForm)
@@ -54,7 +56,7 @@ type
 
   private
     wordList: TStringList;
-    frequencyList: specialize TFPGList<TFrequencyPair>;
+    frequencyList: TFrequencyPairList;
 
     procedure ShowWarning(const msg: string);
     procedure HideWarning;
@@ -122,7 +124,7 @@ begin
 
   { Load the word frequency list }
 
-  frequencyList := specialize TFPGList<TFrequencyPair>.create;
+  frequencyList := TFrequencyPairList.create;
   AssignFile(f, 'freqlist_5letters.txt');
   {$I-} reset(f); {$I+}
 
@@ -237,7 +239,7 @@ var
 
   useFrequencyList: boolean;
   freqpair: TFrequencyPair;
-  sortedFrequencyList: specialize TFPGList<TFrequencyPair>;
+  sortedFrequencyList: TFrequencyPairList;
 begin
   HideWarning;
   { ShowWarning('Test warning'); }
@@ -395,7 +397,7 @@ begin
   { Apply the frequency list }
 
   if useFrequencyList and (currentWordList.Count > 0) then begin
-    sortedFrequencyList := specialize TFPGList<TFrequencyPair>.create;
+    sortedFrequencyList := TFrequencyPairList.create;
 
     for a:=0 to currentWordList.count-1 do begin
       freqpair.term := currentWordList[a];
@@ -416,7 +418,6 @@ begin
   ResultCountLabel.caption := 'Found ' + intToStr(currentWordList.count) + ' words';
   ResultsMemo.lines.addStrings(currentWordList);
 
-  FreeAndNil(nextWordList);
   FreeAndNil(currentWordList);
 end;
 
