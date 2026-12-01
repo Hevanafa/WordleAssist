@@ -310,6 +310,7 @@ begin
   nextWordList.clear;
 
   { Included letters }
+
   for c in includeTerm do begin
     nextWordList.clear;
 
@@ -322,6 +323,7 @@ begin
   end;
 
   { Excluded letters }
+
   nextWordList.clear;
 
   for entry in currentWordList do begin
