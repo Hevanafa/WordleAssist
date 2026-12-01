@@ -57,10 +57,11 @@ type
 
     procedure ShowWarning(const msg: string);
     procedure HideWarning;
+
     function ValidateNotEmpty: boolean;
     function ValidateGreenTerm: boolean;
-    function ValidateLettersOnly(const term: string): boolean;
-
+    function ValidateLettersOnly(const edit: TEdit): boolean;
+    procedure AssertLettersOnly(const edit: TEdit);
     function FindFrequency(const term: string): longword;
   public
 
@@ -177,17 +178,25 @@ begin
     end;
 end;
 
-function TForm1.ValidateLettersOnly(const term: string): boolean;
+function TForm1.ValidateLettersOnly(const edit: TEdit): boolean;
 var
   c: char;
 begin
   ValidateLettersOnly := true;
 
-  for c in lowerCase(term) do
+  for c in LowerCase(edit.text) do
     if not (c in ['a'..'z']) then begin
       ValidateLettersOnly := false;
       exit
     end;
+end;
+
+procedure TForm1.AssertLettersOnly(const edit: TEdit);
+begin
+  if not ValidateLettersOnly(edit) then begin
+    ShowMessage('Only letters are allowed');
+    edit.SetFocus
+  end;
 end;
 
 procedure TForm1.ShowWarning(const msg: string);
@@ -265,11 +274,12 @@ begin
     exit
   end;
 
-  if not ValidateLettersOnly(ExcludesEdit.text) then begin
-    ShowMessage('Only letters are allowed');
-    ExcludesEdit.SetFocus;
-    exit
-  end;
+  AssertLettersOnly(MisplacedEdit1);
+  AssertLettersOnly(MisplacedEdit2);
+  AssertLettersOnly(MisplacedEdit3);
+  AssertLettersOnly(MisplacedEdit4);
+  AssertLettersOnly(MisplacedEdit5);
+  AssertLettersOnly(ExcludesEdit);
 
   correctLetters := UpperCase(GreenEdit.text);
   excludedLetters := UpperCase(ExcludesEdit.text);
