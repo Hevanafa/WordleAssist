@@ -364,8 +364,42 @@ begin
 
     if found then continue;
 
-    { TODO: Do the rest 4 boxes }
+    for c in MisplacedEdit2.text do begin
+      if currentWordList[a][2] = c then begin
+        currentWordList.Delete(a);
+        found := true;
+        break
+      end;
+    end;
+
+    if found then continue;
+
+    for c in MisplacedEdit3.text do begin
+      if currentWordList[a][3] = c then begin
+        currentWordList.Delete(a);
+        found := true;
+        break
+      end;
+    end;
+
+    if found then continue;
+
+    for c in MisplacedEdit4.text do begin
+      if currentWordList[a][4] = c then begin
+        currentWordList.Delete(a);
+        found := true;
+        break
+      end;
+    end;
+
+    if found then continue;
+
+    for c in MisplacedEdit5.text do
+      if currentWordList[a][5] = c then
+        currentWordList.Delete(a);
   end;
+
+  { Apply the frequency list }
 
   if useFrequencyList and (nextWordList.Count > 0) then begin
     sortedFrequencyList := specialize TFPGList<TFrequencyPair>.create;
