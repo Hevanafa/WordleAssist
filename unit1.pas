@@ -228,11 +228,12 @@ procedure TForm1.SearchButtonClick(Sender: TObject);
 var
   greenTerm, includeTerm, excludeTerm: string;
   conflictingLetters: string;
-  a: word;
+
+  wordListIdx, charIdx: word;
   found, skip: boolean;
   c: char;
   entry: string;
-  currentWordList, nextWordList: TStringList;
+  currentWordList: TStringList;
 
   useFrequencyList: boolean;
   freqpair: TFrequencyPair;
@@ -267,6 +268,7 @@ begin
   end;
 
   { Check excluded }
+
   greenTerm := UpperCase(GreenEdit.text);
   includeTerm := UpperCase(IncludesEdit.text);
   excludeTerm := UpperCase(ExcludesEdit.text);
@@ -291,13 +293,13 @@ begin
 
   currentWordList := TStringList.create;
   currentWordList.assign(wordList);
-  nextWordList := TStringList.create;
 
   ResultsMemo.lines.clear;
 
   { Correct letters }
 
-  for entry in currentWordList do begin
+  for wordListIdx := currentWordList.Count - 1 downto 0 do begin
+    entry := currentWordList[wordListIdx];
     skip := false;
     
     for a:=1 to length(greenTerm) do
@@ -307,14 +309,9 @@ begin
           break
         end;
 
-    if skip then continue;
-
-    nextWordList.add(entry)
+    if skip then
+      currentWordList.Delete(wordListIdx);
   end;
-
-  currentWordList.clear;
-  currentWordList.assign(nextWordList);
-  nextWordList.clear;
 
   { Included letters }
 
