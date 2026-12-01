@@ -512,8 +512,8 @@ object Form1: TForm1
   end
   object ResultsMemo: TMemo
     Left = 8
-    Height = 136
-    Top = 176
+    Height = 132
+    Top = 180
     Width = 184
     ScrollBars = ssVertical
     TabOrder = 3
@@ -592,11 +592,53 @@ object Form1: TForm1
   object FrequencyListCheckBox: TCheckBox
     Left = 16
     Height = 19
-    Top = 148
+    Top = 156
     Width = 111
     Caption = 'Use &frequency list'
     Checked = True
     State = cbChecked
     TabOrder = 6
+  end
+  object Label2: TLabel
+    Left = 16
+    Height = 15
+    Top = 108
+    Width = 89
+    Caption = 'Misplaced letters'
+  end
+  object MisplacedEdit1: TEdit
+    Left = 16
+    Height = 23
+    Top = 128
+    Width = 40
+    TabOrder = 7
+  end
+  object MisplacedEdit2: TEdit
+    Left = 60
+    Height = 23
+    Top = 128
+    Width = 40
+    TabOrder = 8
+  end
+  object MisplacedEdit3: TEdit
+    Left = 104
+    Height = 23
+    Top = 128
+    Width = 40
+    TabOrder = 9
+  end
+  object MisplacedEdit4: TEdit
+    Left = 148
+    Height = 23
+    Top = 128
+    Width = 40
+    TabOrder = 10
+  end
+  object MisplacedEdit5: TEdit
+    Left = 192
+    Height = 23
+    Top = 128
+    Width = 40
+    TabOrder = 11
   end
 end

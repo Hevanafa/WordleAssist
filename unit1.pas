@@ -21,11 +21,19 @@ type
     class operator =(a, b: TFrequencyPair): boolean;
   end;
 
+  { TForm1 }
+
   TForm1 = class(TForm)
+    MisplacedEdit1:TEdit;
+    MisplacedEdit2:TEdit;
+    MisplacedEdit3:TEdit;
+    MisplacedEdit4:TEdit;
+    MisplacedEdit5:TEdit;
     FrequencyListCheckBox: TCheckBox;
     ClearAllButton: TButton;
     Label1: TLabel;
     GuideLabel: TLabel;
+    Label2:TLabel;
     WarningLabel: TLabel;
     Label3: TLabel;
     Label4: TLabel;
@@ -129,8 +137,6 @@ begin
   end;
 
   CloseFile(f);
-
-  { showMessage('Loaded ' + intToStr(wordlist.count) + ' words') }
 end;
 
 procedure TForm1.Label1Click(Sender: TObject);
