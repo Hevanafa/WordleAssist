@@ -328,30 +328,23 @@ begin
 
   { Excluded letters }
 
-  for entry in currentWordList do begin
-    skip := false;
-
-    for c in excludeTerm do
-      if pos(c, entry) > 0 then begin
-        skip := true;
+  for wordListIdx := currentWordList.Count - 1 downto 0 do begin
+    for c in excludeTerm do begin
+      if pos(c, currentWordList[wordListIdx]) > 0 then begin
+        currentWordList.Delete(wordListIdx);
         break
       end;
-
-    if not skip then
-      nextWordList.add(entry);
+    end;
   end;
-
-  currentWordList.clear;
-  currentWordList.assign(nextWordList);
 
   { Misplaced letters }
 
-  for a:=currentWordList.count - 1 downto 0 do begin
+  for wordListIdx := currentWordList.count - 1 downto 0 do begin
     found := false;
 
     for c in UpperCase(MisplacedEdit1.text) do begin
-      if currentWordList[a][1] = c then begin
-        currentWordList.Delete(a);
+      if currentWordList[wordListIdx][1] = c then begin
+        currentWordList.Delete(wordListIdx);
         found := true;
         break
       end;
@@ -360,8 +353,8 @@ begin
     if found then continue;
 
     for c in UpperCase(MisplacedEdit2.text) do begin
-      if currentWordList[a][2] = c then begin
-        currentWordList.Delete(a);
+      if currentWordList[wordListIdx][2] = c then begin
+        currentWordList.Delete(wordListIdx);
         found := true;
         break
       end;
@@ -370,8 +363,8 @@ begin
     if found then continue;
 
     for c in UpperCase(MisplacedEdit3.text) do begin
-      if currentWordList[a][3] = c then begin
-        currentWordList.Delete(a);
+      if currentWordList[wordListIdx][3] = c then begin
+        currentWordList.Delete(wordListIdx);
         found := true;
         break
       end;
@@ -380,8 +373,8 @@ begin
     if found then continue;
 
     for c in UpperCase(MisplacedEdit4.text) do begin
-      if currentWordList[a][4] = c then begin
-        currentWordList.Delete(a);
+      if currentWordList[wordListIdx][4] = c then begin
+        currentWordList.Delete(wordListIdx);
         found := true;
         break
       end;
@@ -390,8 +383,8 @@ begin
     if found then continue;
 
     for c in UpperCase(MisplacedEdit5.text) do
-      if currentWordList[a][5] = c then
-        currentWordList.Delete(a);
+      if currentWordList[wordListIdx][5] = c then
+        currentWordList.Delete(wordListIdx);
   end;
 
   { Apply the frequency list }
@@ -399,16 +392,18 @@ begin
   if useFrequencyList and (currentWordList.Count > 0) then begin
     sortedFrequencyList := TFrequencyPairList.create;
 
-    for a:=0 to currentWordList.count-1 do begin
-      freqpair.term := currentWordList[a];
-      freqpair.frequency := FindFrequency(currentWordList[a]);
+    for wordListIdx:=0 to currentWordList.count-1 do begin
+      freqpair.term := currentWordList[wordListIdx];
+      freqpair.frequency := FindFrequency(currentWordList[wordListIdx]);
       sortedFrequencyList.Add(freqpair)
     end;
 
     sortedFrequencyList.Sort(@CompareFrequencyPair);
 
-    for a:=0 to sortedFrequencyList.count-1 do
-      currentWordList[a] := format('%s  (%d)', [sortedFrequencyList[a].term, sortedFrequencyList[a].frequency]);
+    for wordListIdx:=0 to sortedFrequencyList.count-1 do
+      currentWordList[wordListIdx] := format(
+        '%s  (%d)',
+        [sortedFrequencyList[wordListIdx].term, sortedFrequencyList[wordListIdx].frequency]);
 
     FreeAndNil(sortedFrequencyList)
   end;
