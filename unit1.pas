@@ -37,12 +37,10 @@ type
     GuideLabel: TLabel;
     Label2:TLabel;
     WarningLabel: TLabel;
-    Label3: TLabel;
     Label4: TLabel;
     ResultCountLabel: TLabel;
     SearchButton: TButton;
     ExcludesEdit: TEdit;
-    IncludesEdit: TEdit;
     GreenEdit: TEdit;
     ResultsMemo: TMemo;
     procedure ClearAllButtonClick(Sender: TObject);
