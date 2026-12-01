@@ -272,14 +272,16 @@ begin
     exit
   end;
 
-  { Check excluded }
-
   correctLetters := UpperCase(GreenEdit.text);
   includedLetters := '';
   excludedLetters := UpperCase(ExcludesEdit.text);
   conflictingLetters := '';
 
   useFrequencyList := FrequencyListCheckBox.Checked;
+
+  { TODO: Build the included letters list }
+
+  { Validate conflicting letters }
 
   for c in excludedLetters do begin
     if pos(c, correctLetters) > 0 then
@@ -315,17 +317,6 @@ begin
 
     if skip then
       currentWordList.Delete(wordListIdx);
-  end;
-
-  { Included letters }
-
-  for wordListIdx := currentWordList.Count - 1 downto 0 do begin
-    for c in includeTerm do begin
-      if pos(c, currentWordList[wordListIdx]) = 0 then begin
-        currentWordList.delete(wordListIdx);
-        break
-      end;
-    end;
   end;
 
   { Excluded letters }
