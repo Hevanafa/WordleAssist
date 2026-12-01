@@ -23,7 +23,7 @@ type
 
   TForm1 = class(TForm)
     FrequencyListCheckBox: TCheckBox;
-    ClearButton: TButton;
+    ClearAllButton: TButton;
     Label1: TLabel;
     GuideLabel: TLabel;
     WarningLabel: TLabel;
@@ -35,7 +35,7 @@ type
     IncludesEdit: TEdit;
     GreenEdit: TEdit;
     ResultsMemo: TMemo;
-    procedure ClearButtonClick(Sender: TObject);
+    procedure ClearAllButtonClick(Sender: TObject);
     procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
     procedure FormCreate(Sender: TObject);
     procedure FormShow(Sender: TObject);
@@ -48,13 +48,13 @@ type
     wordList: TStringList;
     frequencyList: specialize TFPGList<TFrequencyPair>;
 
-    procedure showWarning(const msg: string);
-    procedure hideWarning;
-    function validateNotEmpty: boolean;
-    function validateGreenTerm: boolean;
-    function validateLettersOnly(const term: string): boolean;
+    procedure ShowWarning(const msg: string);
+    procedure HideWarning;
+    function ValidateNotEmpty: boolean;
+    function ValidateGreenTerm: boolean;
+    function ValidateLettersOnly(const term: string): boolean;
 
-    function findFrequency(const term: string): longword;
+    function FindFrequency(const term: string): longword;
   public
 
   end;
@@ -84,14 +84,14 @@ begin
   FreeAndNil(frequencyList);
 end;
 
-procedure TForm1.ClearButtonClick(Sender: TObject);
+procedure TForm1.ClearAllButtonClick(Sender: TObject);
 begin
   GreenEdit.clear;
   IncludesEdit.clear;
   ExcludesEdit.clear;
   ResultsMemo.clear;
 
-  hideWarning
+  HideWarning
 end;
 
 procedure TForm1.FormShow(Sender: TObject);
@@ -148,38 +148,38 @@ begin
   ExcludesEdit.SetFocus;
 end;
 
-function TForm1.validateNotEmpty: boolean;
+function TForm1.ValidateNotEmpty: boolean;
 begin
-  validateNotEmpty := (length(GreenEdit.text) > 0) or (length(IncludesEdit.text) > 0)
+  ValidateNotEmpty := (length(GreenEdit.text) > 0) or (length(IncludesEdit.text) > 0)
 end;
 
-function TForm1.validateGreenTerm: boolean;
+function TForm1.ValidateGreenTerm: boolean;
 var
   c: char;
 begin
-  validateGreenTerm := true;
+  ValidateGreenTerm := true;
 
   for c in GreenEdit.text do
     if not (c in ['A'..'Z', 'a'..'z', '_']) then begin
-      validateGreenTerm := false;
+      ValidateGreenTerm := false;
       exit
     end;
 end;
 
-function TForm1.validateLettersOnly(const term: string): boolean;
+function TForm1.ValidateLettersOnly(const term: string): boolean;
 var
   c: char;
 begin
-  validateLettersOnly := true;
+  ValidateLettersOnly := true;
 
   for c in lowerCase(term) do
     if not (c in ['a'..'z']) then begin
-      validateLettersOnly := false;
+      ValidateLettersOnly := false;
       exit
     end;
 end;
 
-procedure TForm1.showWarning(const msg: string);
+procedure TForm1.ShowWarning(const msg: string);
 begin
   WarningLabel.caption := msg;
   WarningLabel.visible := true;
@@ -190,12 +190,12 @@ begin
   WarningLabel.height := GuideLabel.height
 end;
 
-procedure TForm1.hideWarning;
+procedure TForm1.HideWarning;
 begin
   WarningLabel.visible := false;
 end;
 
-function TForm1.findFrequency(const term: string): longword;
+function TForm1.FindFrequency(const term: string): longword;
 var
   item: TFrequencyPair;
 begin
@@ -232,29 +232,29 @@ var
   freqpair: TFrequencyPair;
   sortedFrequencyList: specialize TFPGList<TFrequencyPair>;
 begin
-  hideWarning;
-  { showWarning('Test warning'); }
+  HideWarning;
+  { ShowWarning('Test warning'); }
 
   { Handle validation }
-  if not validateNotEmpty then begin
+  if not ValidateNotEmpty then begin
     showMessage('At least 1 input box must be filled');
     GreenEdit.setFocus;
     exit
   end;
 
-  if not validateGreenTerm then begin
+  if not ValidateGreenTerm then begin
     showMessage('Only letters & underscores are allowed');
     GreenEdit.setFocus;
     exit
   end;
 
-  if not validateLettersOnly(IncludesEdit.text) then begin
+  if not ValidateLettersOnly(IncludesEdit.text) then begin
     showMessage('Only letters are allowed');
     IncludesEdit.setFocus;
     exit
   end;
 
-  if not validateLettersOnly(ExcludesEdit.text) then begin
+  if not ValidateLettersOnly(ExcludesEdit.text) then begin
     showMessage('Only letters are allowed');
     ExcludesEdit.setFocus;
     exit
@@ -279,7 +279,7 @@ begin
   end;
 
   if conflictingLetters <> '' then
-    showWarning(
+    ShowWarning(
       'Warning: Letters ' + conflictingLetters + ' are both excluded ' +
       'and included. Results may be unexpected.');
 
@@ -290,6 +290,7 @@ begin
   ResultsMemo.lines.clear;
 
   { Correct letters }
+
   for entry in currentWordList do begin
     skip := false;
     
@@ -341,16 +342,12 @@ begin
 
   { Apply sorting with frequency list }
 
-  { if useFrequencyList then
-    for a:=0 to nextWordList.count-1 do
-      nextWordList[a] := format('%s (%d)', [nextWordList[a], findFrequency(nextWordList[a])]); }
-
   if useFrequencyList and (nextWordList.Count > 0) then begin
     sortedFrequencyList := specialize TFPGList<TFrequencyPair>.create;
 
     for a:=0 to nextWordList.count-1 do begin
       freqpair.term := nextWordList[a];
-      freqpair.frequency := findFrequency(nextWordList[a]);
+      freqpair.frequency := FindFrequency(nextWordList[a]);
       sortedFrequencyList.Add(freqpair)
     end;
 
@@ -365,8 +362,8 @@ begin
   currentWordList.clear;
   currentWordList.assign(nextWordList);
 
-
   { Result }
+
   ResultCountLabel.caption := 'Found ' + intToStr(currentWordList.count) + ' words';
   ResultsMemo.lines.addStrings(currentWordList);
 
