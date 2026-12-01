@@ -228,7 +228,9 @@ end;
 
 procedure TForm1.SearchButtonClick(Sender: TObject);
 var
-  greenTerm, includeTerm, excludeTerm: string;
+  correctLetters,
+  includedLetters,
+  excludedLetters,
   conflictingLetters: string;
 
   wordListIdx, charIdx: word;
@@ -245,6 +247,7 @@ begin
   { ShowWarning('Test warning'); }
 
   { Handle validation }
+
   if not ValidateNotEmpty then begin
     showMessage('At least 1 input box must be filled');
     GreenEdit.setFocus;
@@ -271,16 +274,15 @@ begin
 
   { Check excluded }
 
-  greenTerm := UpperCase(GreenEdit.text);
-  includeTerm := UpperCase(IncludesEdit.text);
-  excludeTerm := UpperCase(ExcludesEdit.text);
+  correctLetters := UpperCase(GreenEdit.text);
+  includedLetters := '';
+  excludedLetters := UpperCase(ExcludesEdit.text);
+  conflictingLetters := '';
 
   useFrequencyList := FrequencyListCheckBox.Checked;
 
-  conflictingLetters := '';
-
-  for c in excludeTerm do begin
-    if pos(c, greenTerm) > 0 then
+  for c in excludedLetters do begin
+    if pos(c, correctLetters) > 0 then
       conflictingLetters := conflictingLetters + c;
 
     if (pos(c, includeTerm) > 0) and
@@ -304,9 +306,9 @@ begin
     entry := currentWordList[wordListIdx];
     skip := false;
     
-    for charIdx := 1 to length(greenTerm) do
-      if greenTerm[charIdx] in ['A'..'Z'] then
-        if entry[charIdx] <> greenTerm[charIdx] then begin
+    for charIdx := 1 to length(correctLetters) do
+      if correctLetters[charIdx] in ['A'..'Z'] then
+        if entry[charIdx] <> correctLetters[charIdx] then begin
           skip := true;
           break
         end;
@@ -329,7 +331,7 @@ begin
   { Excluded letters }
 
   for wordListIdx := currentWordList.Count - 1 downto 0 do begin
-    for c in excludeTerm do begin
+    for c in excludedLetters do begin
       if pos(c, currentWordList[wordListIdx]) > 0 then begin
         currentWordList.Delete(wordListIdx);
         break
