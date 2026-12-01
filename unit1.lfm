@@ -501,7 +501,7 @@ object Form1: TForm1
     Height = 23
     Top = 92
     Width = 80
-    TabOrder = 1
+    TabOrder = 6
   end
   object ResultsMemo: TMemo
     Left = 8
@@ -509,7 +509,7 @@ object Form1: TForm1
     Top = 152
     Width = 184
     ScrollBars = ssVertical
-    TabOrder = 2
+    TabOrder = 9
   end
   object SearchButton: TButton
     Left = 200
@@ -517,7 +517,7 @@ object Form1: TForm1
     Top = 92
     Width = 75
     Caption = '&Search'
-    TabOrder = 3
+    TabOrder = 7
     OnClick = SearchButtonClick
   end
   object ResultCountLabel: TLabel
@@ -559,7 +559,7 @@ object Form1: TForm1
     Top = 288
     Width = 75
     Caption = 'Clear all'
-    TabOrder = 4
+    TabOrder = 10
     OnClick = ClearAllButtonClick
   end
   object WarningLabel: TLabel
@@ -582,48 +582,48 @@ object Form1: TForm1
     Caption = 'Use &frequency list'
     Checked = True
     State = cbChecked
-    TabOrder = 5
+    TabOrder = 8
   end
   object Label2: TLabel
     Left = 16
     Height = 15
     Top = 40
     Width = 89
-    Caption = 'Misplaced letters'
+    Caption = '&Misplaced letters'
   end
   object MisplacedEdit1: TEdit
     Left = 16
     Height = 23
     Top = 60
     Width = 40
-    TabOrder = 6
+    TabOrder = 1
   end
   object MisplacedEdit2: TEdit
     Left = 60
     Height = 23
     Top = 60
     Width = 40
-    TabOrder = 7
+    TabOrder = 2
   end
   object MisplacedEdit3: TEdit
     Left = 104
     Height = 23
     Top = 60
     Width = 40
-    TabOrder = 8
+    TabOrder = 3
   end
   object MisplacedEdit4: TEdit
     Left = 148
     Height = 23
     Top = 60
     Width = 40
-    TabOrder = 9
+    TabOrder = 4
   end
   object MisplacedEdit5: TEdit
     Left = 192
     Height = 23
     Top = 60
     Width = 40
-    TabOrder = 10
+    TabOrder = 5
   end
 end
