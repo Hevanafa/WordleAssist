@@ -267,9 +267,9 @@ begin
   end;
 
   { Check excluded }
-  greenTerm := upperCase(GreenEdit.text);
-  includeTerm := upperCase(IncludesEdit.text);
-  excludeTerm := upperCase(ExcludesEdit.text);
+  greenTerm := UpperCase(GreenEdit.text);
+  includeTerm := UpperCase(IncludesEdit.text);
+  excludeTerm := UpperCase(ExcludesEdit.text);
 
   useFrequencyList := FrequencyListCheckBox.Checked;
 
@@ -354,7 +354,7 @@ begin
   for a:=currentWordList.count - 1 downto 0 do begin
     found := false;
 
-    for c in MisplacedEdit1.text do begin
+    for c in UpperCase(MisplacedEdit1.text) do begin
       if currentWordList[a][1] = c then begin
         currentWordList.Delete(a);
         found := true;
@@ -364,7 +364,7 @@ begin
 
     if found then continue;
 
-    for c in MisplacedEdit2.text do begin
+    for c in UpperCase(MisplacedEdit2.text) do begin
       if currentWordList[a][2] = c then begin
         currentWordList.Delete(a);
         found := true;
@@ -374,7 +374,7 @@ begin
 
     if found then continue;
 
-    for c in MisplacedEdit3.text do begin
+    for c in UpperCase(MisplacedEdit3.text) do begin
       if currentWordList[a][3] = c then begin
         currentWordList.Delete(a);
         found := true;
@@ -384,7 +384,7 @@ begin
 
     if found then continue;
 
-    for c in MisplacedEdit4.text do begin
+    for c in UpperCase(MisplacedEdit4.text) do begin
       if currentWordList[a][4] = c then begin
         currentWordList.Delete(a);
         found := true;
@@ -394,32 +394,29 @@ begin
 
     if found then continue;
 
-    for c in MisplacedEdit5.text do
+    for c in UpperCase(MisplacedEdit5.text) do
       if currentWordList[a][5] = c then
         currentWordList.Delete(a);
   end;
 
   { Apply the frequency list }
 
-  if useFrequencyList and (nextWordList.Count > 0) then begin
+  if useFrequencyList and (currentWordList.Count > 0) then begin
     sortedFrequencyList := specialize TFPGList<TFrequencyPair>.create;
 
-    for a:=0 to nextWordList.count-1 do begin
-      freqpair.term := nextWordList[a];
-      freqpair.frequency := FindFrequency(nextWordList[a]);
+    for a:=0 to currentWordList.count-1 do begin
+      freqpair.term := currentWordList[a];
+      freqpair.frequency := FindFrequency(currentWordList[a]);
       sortedFrequencyList.Add(freqpair)
     end;
 
     sortedFrequencyList.Sort(@CompareFrequencyPair);
 
     for a:=0 to sortedFrequencyList.count-1 do
-      nextWordList[a] := format('%s  (%d)', [sortedFrequencyList[a].term, sortedFrequencyList[a].frequency]);
+      currentWordList[a] := format('%s  (%d)', [sortedFrequencyList[a].term, sortedFrequencyList[a].frequency]);
 
     FreeAndNil(sortedFrequencyList)
   end;
-
-  currentWordList.clear;
-  currentWordList.assign(nextWordList);
 
   { Result }
 
