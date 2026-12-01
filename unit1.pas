@@ -155,8 +155,13 @@ end;
 
 function TForm1.ValidateNotEmpty: boolean;
 begin
-  ValidateNotEmpty := (length(GreenEdit.text) > 0)
-    { TODO: Also add the misplaced letters }
+  ValidateNotEmpty :=
+    (GreenEdit.text <> '')
+    or (MisplacedEdit1.text <> '')
+    or (MisplacedEdit2.text <> '')
+    or (MisplacedEdit3.text <> '')
+    or (MisplacedEdit4.text <> '')
+    or (MisplacedEdit5.text <> '')
 end;
 
 function TForm1.ValidateGreenTerm: boolean;
