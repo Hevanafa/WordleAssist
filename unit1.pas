@@ -48,7 +48,6 @@ type
     procedure FormCreate(Sender: TObject);
     procedure FormShow(Sender: TObject);
     procedure Label1Click(Sender: TObject);
-    procedure Label3Click(Sender: TObject);
     procedure Label4Click(Sender: TObject);
     procedure SearchButtonClick(Sender: TObject);
 
@@ -95,9 +94,14 @@ end;
 procedure TForm1.ClearAllButtonClick(Sender: TObject);
 begin
   GreenEdit.clear;
-  IncludesEdit.clear;
   ExcludesEdit.clear;
   ResultsMemo.clear;
+
+  MisplacedEdit1.clear;
+  MisplacedEdit2.clear;
+  MisplacedEdit3.clear;
+  MisplacedEdit4.clear;
+  MisplacedEdit5.clear;
 
   HideWarning
 end;
@@ -144,11 +148,6 @@ begin
   GreenEdit.SetFocus;
 end;
 
-procedure TForm1.Label3Click(Sender: TObject);
-begin
-  IncludesEdit.SetFocus;
-end;
-
 procedure TForm1.Label4Click(Sender: TObject);
 begin
   ExcludesEdit.SetFocus;
@@ -156,7 +155,8 @@ end;
 
 function TForm1.ValidateNotEmpty: boolean;
 begin
-  ValidateNotEmpty := (length(GreenEdit.text) > 0) or (length(IncludesEdit.text) > 0)
+  ValidateNotEmpty := (length(GreenEdit.text) > 0)
+    { TODO: Also add the misplaced letters }
 end;
 
 function TForm1.ValidateGreenTerm: boolean;
@@ -231,7 +231,9 @@ var
   excludedLetters,
   conflictingLetters: string;
 
-  wordListIdx, charIdx: word;
+  misplacedLetterGroup: TStringArray;
+
+  wordListIdx, groupIdx, charIdx: word;
   found, skip: boolean;
   c: char;
   entry: string;
@@ -258,34 +260,45 @@ begin
     exit
   end;
 
-  if not ValidateLettersOnly(IncludesEdit.text) then begin
-    showMessage('Only letters are allowed');
-    IncludesEdit.setFocus;
-    exit
-  end;
-
   if not ValidateLettersOnly(ExcludesEdit.text) then begin
-    showMessage('Only letters are allowed');
-    ExcludesEdit.setFocus;
+    ShowMessage('Only letters are allowed');
+    ExcludesEdit.SetFocus;
     exit
   end;
 
   correctLetters := UpperCase(GreenEdit.text);
-  includedLetters := '';
   excludedLetters := UpperCase(ExcludesEdit.text);
-  conflictingLetters := '';
 
   useFrequencyList := FrequencyListCheckBox.Checked;
 
-  { TODO: Build the included letters list }
+  { Build the included letters list }
+
+  includedLetters := '';
+
+  SetLength(misplacedLetterGroup, 5);
+
+  misplacedLetterGroup[0] := UpperCase(MisplacedEdit1.text);
+  misplacedLetterGroup[1] := UpperCase(MisplacedEdit2.text);
+  misplacedLetterGroup[2] := UpperCase(MisplacedEdit3.text);
+  misplacedLetterGroup[3] := UpperCase(MisplacedEdit4.text);
+  misplacedLetterGroup[4] := UpperCase(MisplacedEdit5.text);
+
+  for groupIdx := 0 to high(misplacedLetterGroup) do begin
+    for c in misplacedLetterGroup[groupIdx] do begin
+      if pos(c, includedLetters) = 0 then
+        includedLetters := includedLetters + c;
+    end;
+  end;
 
   { Validate conflicting letters }
+
+  conflictingLetters := '';
 
   for c in excludedLetters do begin
     if pos(c, correctLetters) > 0 then
       conflictingLetters := conflictingLetters + c;
 
-    if (pos(c, includeTerm) > 0) and
+    if (pos(c, includedLetters) > 0) and
       (pos(c, conflictingLetters) = 0) then
       conflictingLetters := conflictingLetters + c;
   end;
