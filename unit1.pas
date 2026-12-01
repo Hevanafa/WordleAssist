@@ -48,6 +48,7 @@ type
     procedure FormCreate(Sender: TObject);
     procedure FormShow(Sender: TObject);
     procedure Label1Click(Sender: TObject);
+    procedure Label2Click(Sender:TObject);
     procedure Label4Click(Sender: TObject);
     procedure SearchButtonClick(Sender: TObject);
 
@@ -122,7 +123,7 @@ begin
     wordList.loadFromFile('words_5letters.txt');
   except
     on e: Exception do
-      showMessage('Error loading file: ' + e.message);
+      ShowMessage('Error loading file: ' + e.message);
   end;
 
   { Load the word frequency list }
@@ -147,6 +148,11 @@ end;
 procedure TForm1.Label1Click(Sender: TObject);
 begin
   GreenEdit.SetFocus;
+end;
+
+procedure TForm1.Label2Click(Sender:TObject);
+begin
+  MisplacedEdit1.SetFocus;
 end;
 
 procedure TForm1.Label4Click(Sender: TObject);

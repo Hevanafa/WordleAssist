@@ -590,6 +590,7 @@ object Form1: TForm1
     Top = 40
     Width = 89
     Caption = '&Misplaced letters'
+    OnClick = Label2Click
   end
   object MisplacedEdit1: TEdit
     Left = 16
