@@ -214,7 +214,7 @@ begin
     end;
 end;
 
-function compareFrequencyPair(const a, b: TFrequencyPair): longint;
+function CompareFrequencyPair(const a, b: TFrequencyPair): longint;
 begin
   if a.frequency < b.frequency then
     result := 1
@@ -229,7 +229,7 @@ var
   greenTerm, includeTerm, excludeTerm: string;
   conflictingLetters: string;
   a: word;
-  skip: boolean;
+  found, skip: boolean;
   c: char;
   entry: string;
   currentWordList, nextWordList: TStringList;
@@ -346,7 +346,26 @@ begin
       nextWordList.add(entry);
   end;
 
-  { Apply sorting with frequency list }
+  currentWordList.clear;
+  currentWordList.assign(nextWordList);
+
+  { Misplaced letters }
+
+  for a:=currentWordList.count - 1 downto 0 do begin
+    found := false;
+
+    for c in MisplacedEdit1.text do begin
+      if currentWordList[a][1] = c then begin
+        currentWordList.Delete(a);
+        found := true;
+        break
+      end;
+    end;
+
+    if found then continue;
+
+    { TODO: Do the rest 4 boxes }
+  end;
 
   if useFrequencyList and (nextWordList.Count > 0) then begin
     sortedFrequencyList := specialize TFPGList<TFrequencyPair>.create;
@@ -357,7 +376,7 @@ begin
       sortedFrequencyList.Add(freqpair)
     end;
 
-    sortedFrequencyList.Sort(@compareFrequencyPair);
+    sortedFrequencyList.Sort(@CompareFrequencyPair);
 
     for a:=0 to sortedFrequencyList.count-1 do
       nextWordList[a] := format('%s  (%d)', [sortedFrequencyList[a].term, sortedFrequencyList[a].frequency]);
