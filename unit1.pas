@@ -302,9 +302,9 @@ begin
     entry := currentWordList[wordListIdx];
     skip := false;
     
-    for a:=1 to length(greenTerm) do
-      if greenTerm[a] in ['A'..'Z'] then
-        if entry[a] <> greenTerm[a] then begin
+    for charIdx := 1 to length(greenTerm) do
+      if greenTerm[charIdx] in ['A'..'Z'] then
+        if entry[charIdx] <> greenTerm[charIdx] then begin
           skip := true;
           break
         end;
@@ -315,20 +315,16 @@ begin
 
   { Included letters }
 
-  for c in includeTerm do begin
-    nextWordList.clear;
-
-    for entry in currentWordList do
-      if pos(c, entry) > 0 then
-        nextWordList.add(entry);
-
-    currentWordList.clear;
-    currentWordList.assign(nextWordList);
+  for wordListIdx := currentWordList.Count - 1 downto 0 do begin
+    for c in includeTerm do begin
+      if pos(c, currentWordList[wordListIdx]) = 0 then begin
+        currentWordList.delete(wordListIdx);
+        break
+      end;
+    end;
   end;
 
   { Excluded letters }
-
-  nextWordList.clear;
 
   for entry in currentWordList do begin
     skip := false;
