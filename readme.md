@@ -2,7 +2,11 @@
 
 A native desktop utility designed to crack the Wordle code. Using the speed of Lazarus and Pascal, this tool processes word lists alongside the frequency data to narrow down the most probable words based on the input clues
 
+**January 2026 preview**
+
 ![Preview (Jan 2026)](./preview_jan_2026.png)
+
+**December 2025 preview**
 
 ![Preview (Dec 2025)](./preview_dec_2025.png)
 
