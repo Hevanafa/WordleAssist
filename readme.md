@@ -4,15 +4,15 @@ A native desktop utility designed to crack the Wordle code. Using the speed of L
 
 *December 2026 preview*
 
-![preview_dec_2026.png](./preview_dec_2026.png)
+![WordleAssist - Dec 2026 preview](./preview_dec_2026.png)
 
 *January 2026 preview*
 
-![preview_jan_2026.png](./preview_jan_2026.png)
+![WordleAssist - Jan 2026 preview](./preview_jan_2026.png)
 
 *December 2025 preview*
 
-![preview_dec_2025.png](./preview_dec_2025.png)
+![WordleAssist - Dec 2025 preview](./preview_dec_2025.png)
 
 ## Requirements
 
