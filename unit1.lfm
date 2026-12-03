@@ -1,12 +1,12 @@
 object Form1: TForm1
   Left = 440
-  Height = 340
+  Height = 347
   Top = 200
   Width = 480
   BorderIcons = [biSystemMenu, biMinimize]
   BorderStyle = bsSingle
-  Caption = 'Wordle Assist v0.3 - By Hevanafa (Dec 2026)'
-  ClientHeight = 340
+  Caption = 'Wordle Assist'
+  ClientHeight = 347
   ClientWidth = 480
   Icon.Data = {
     2F3B00000000010005000000000001001800D906000056000000101000000100
@@ -523,7 +523,7 @@ object Form1: TForm1
   object ResultCountLabel: TLabel
     Left = 8
     Height = 15
-    Top = 320
+    Top = 324
     Width = 53
     Anchors = [akLeft, akBottom]
     Caption = 'Welcome!'
@@ -626,5 +626,15 @@ object Form1: TForm1
     Top = 60
     Width = 40
     TabOrder = 5
+  end
+  object Label3: TLabel
+    Left = 200
+    Height = 15
+    Top = 324
+    Width = 272
+    Alignment = taRightJustify
+    Anchors = [akRight, akBottom]
+    AutoSize = False
+    Caption = 'v0.3 (Dec 2026) - By Hevanafa'
   end
 end

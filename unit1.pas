@@ -29,6 +29,7 @@ type
   { TForm1 }
 
   TForm1 = class(TForm)
+    Label3:TLabel;
     MisplacedEdit1:TEdit;
     MisplacedEdit2:TEdit;
     MisplacedEdit3:TEdit;
