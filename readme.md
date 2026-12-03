@@ -31,6 +31,8 @@ Build the word lists with Perl:
 - `build_wordlist.pl` to produce `words_5letters.txt`
 - `build_freqlist.pl` to produce `freqlist_5letters.txt`
 
+The original word list & frequency list are not included in this repo. You should download them from the source linked above
+
 ### Application
 
 - Make sure `words_5letters.txt` and `freqlist_5letters.txt` are already built
