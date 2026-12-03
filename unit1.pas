@@ -36,7 +36,7 @@ type
     MisplacedEdit3:TEdit;
     MisplacedEdit4:TEdit;
     MisplacedEdit5:TEdit;
-    FrequencyListCheckBox: TCheckBox;
+    FrequencyListCheck: TCheckBox;
     ClearAllButton: TButton;
     Label1: TLabel;
     GuideLabel: TLabel;
@@ -211,14 +211,24 @@ end;
 
 procedure TForm1.LoadFrequencyList;
 var
+  path: string;
   f: text;
   freqpair: TFrequencyPair;
   line: string;
   pair: array of string;
 begin
+  path := ExeRelative(FrequencyListFilename);
+
+  if not FileExists(path) then begin
+    FrequencyListCheck.Checked := false;
+    FrequencyListCheck.Enabled := false;
+
+    exit
+  end;
+
   frequencyList := TFrequencyPairList.create;
 
-  AssignFile(f, FrequencyListFilename);
+  AssignFile(f, path);
   {$I-} reset(f); {$I+}
 
   while not eof(f) do begin
@@ -303,7 +313,7 @@ begin
   correctLetters := UpperCase(GreenEdit.text);
   excludedLetters := UpperCase(ExcludesEdit.text);
 
-  useFrequencyList := FrequencyListCheckBox.Checked;
+  useFrequencyList := FrequencyListCheck.Checked;
 
   { Build the included letters list }
 
