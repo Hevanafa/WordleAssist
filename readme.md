@@ -19,8 +19,16 @@ A native desktop utility designed to crack the Wordle code. Using the speed of L
 
 ## Building
 
-- Build the word lists with Perl: `build_wordlist.pl` and `build_freqlist.pl`
+### Word lists
+
+Build the word lists with Perl:
+
+- `build_wordlist.pl` to produce `words_5letters.txt`
+- `build_freqlist.pl` to produce `freqlist_5letters.txt`
+
+### Application
+
 - Make sure `words_5letters.txt` and `freqlist_5letters.txt` are already built
 - Open `project.lpi` with Lazarus IDE
-- Change build mode to Release
+- Change the build mode to **release**
 - Build & Run
