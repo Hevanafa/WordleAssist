@@ -205,8 +205,16 @@ begin
   try
     wordList.LoadFromFile(WordListFilename);
   except
-    on e: Exception do
-      ShowMessage('Error loading file: ' + e.message);
+    on e: Exception do begin
+      MessageDlg(
+        'Fatal Error',
+        'Error loading file: ' + e.message,
+        TMsgDlgType.mtError,
+        [TMsgDlgBtn.mbAbort],
+        '');
+
+      Halt(1)
+    end;
   end;
 end;
 
