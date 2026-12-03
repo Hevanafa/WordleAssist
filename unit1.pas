@@ -49,18 +49,19 @@ type
     GreenEdit: TEdit;
     ResultsMemo: TMemo;
     procedure ClearAllButtonClick(Sender: TObject);
-    procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
-    procedure FormCreate(Sender: TObject);
-    procedure FormShow(Sender: TObject);
     procedure Label1Click(Sender: TObject);
     procedure Label2Click(Sender:TObject);
     procedure Label4Click(Sender: TObject);
     procedure SearchButtonClick(Sender: TObject);
 
+    procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
+    procedure FormShow(Sender: TObject);
+
   private
     wordList: TStringList;
     frequencyList: TFrequencyPairList;
 
+    function ExeRelative(const filename:string):string;
     procedure ShowWarning(const msg: string);
     procedure HideWarning;
 
@@ -466,10 +467,9 @@ begin
   FreeAndNil(currentWordList);
 end;
 
-
-procedure TForm1.FormCreate(Sender: TObject);
+function TForm1.ExeRelative(const filename: string): string;
 begin
-
+  ExeRelative := ExtractFilePath(Application.ExeName)
 end;
 
 procedure TForm1.FormClose(Sender: TObject; var CloseAction: TCloseAction);
