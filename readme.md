@@ -4,7 +4,7 @@ A native desktop utility designed to crack the Wordle code. Using the speed of L
 
 *December 2026 preview*
 
-![preview_jan_2026.png](./preview_dec_2026.png)
+![preview_dec_2026.png](./preview_dec_2026.png)
 
 *January 2026 preview*
 
@@ -22,16 +22,18 @@ A native desktop utility designed to crack the Wordle code. Using the speed of L
 - The frequency list `count_1w.txt` obtained from the same page as `TWL06.txt`
 - Perl to build the word lists
 
+The original word list & frequency list are not included in this repo. You should download them from the source linked above
+
 ## Building
 
 ### Word lists
 
 Build the word lists with Perl:
 
-- `build_wordlist.pl` to produce `words_5letters.txt`
-- `build_freqlist.pl` to produce `freqlist_5letters.txt`
+- `build_wordlist.pl`: `TWL06.txt` --> `words_5letters.txt`
+- `build_freqlist.pl`: `count_1w.txt` --> `freqlist_5letters.txt`
 
-The original word list & frequency list are not included in this repo. You should download them from the source linked above
+This app uses the generated files, not the original datasets
 
 ### Application
 
