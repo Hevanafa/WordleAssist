@@ -185,13 +185,14 @@ end;
 procedure TForm1.LoadWordList;
 var
   a: longint;
+  path: string;
 begin
-  wordList := TStringList.create;
+  path := ExeRelative(WordListFilename);
 
-  if not FileExists(WordListFilename) then begin
+  if not FileExists(path) then begin
     MessageDlg(
       'Fatal Error',
-      'Couldn''t find the file: ' + WordListFilename,
+      'Couldn''t find the file: ' + path,
       TMsgDlgType.mtError,
       [TMsgDlgBtn.mbAbort],
       '');
@@ -199,7 +200,8 @@ begin
     Halt(1)
   end;
 
-  wordList.LoadFromFile(WordListFilename);
+  wordList := TStringList.create;
+  wordList.LoadFromFile(path);
 
   if wordList.Count > 0 then
     for a:=wordList.Count - 1 downto 0 do
