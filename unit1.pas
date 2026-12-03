@@ -481,7 +481,10 @@ end;
 
 function TForm1.ExeRelative(const filename: string): string;
 begin
-  ExeRelative := ExtractFilePath(Application.ExeName)
+  ExeRelative := ConcatPaths([
+    ExtractFilePath(Application.ExeName),
+    filename
+  ])
 end;
 
 procedure TForm1.FormClose(Sender: TObject; var CloseAction: TCloseAction);
