@@ -5,7 +5,7 @@ object Form1: TForm1
   Width = 480
   BorderIcons = [biSystemMenu, biMinimize]
   BorderStyle = bsSingle
-  Caption = 'Wordle Assist v0.3 - By Hevanafa (Feb 2026)'
+  Caption = 'Wordle Assist v0.3 - By Hevanafa (Dec 2026)'
   ClientHeight = 340
   ClientWidth = 480
   Icon.Data = {
