@@ -461,12 +461,14 @@ begin
 
     sortedFrequencyList.Sort(@CompareFrequencyPair);
 
-    for wordListIdx := 0 to sortedFrequencyList.count-1 do
-      currentWordList[wordListIdx] := format(
-        '%s  (%d)', [
-          sortedFrequencyList[wordListIdx].term,
-          sortedFrequencyList[wordListIdx].frequency
-        ]);
+    for wordListIdx := 0 to sortedFrequencyList.count-1 do begin
+      if sortedFrequencyList[wordListIdx].frequency > 0 then
+        currentWordList[wordListIdx] := format(
+          '%s  (%d)', [
+            sortedFrequencyList[wordListIdx].term,
+            sortedFrequencyList[wordListIdx].frequency
+          ]);
+    end;
 
     FreeAndNil(sortedFrequencyList)
   end;
