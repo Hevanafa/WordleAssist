@@ -16,7 +16,8 @@ A native desktop utility designed to crack the Wordle code. Using the speed of L
 
 ## Requirements
 
-- Lazarus IDE (v3.6 at the time of writing)
+- Lazarus IDE (tested using v4.6)
+- Free Pascal Compiler (tested using version 3.3.1 on Windows 10)
 - The word list `TWL06.txt` obtained from Peter Norvig's webpage [https://www.norvig.com/ngrams/](https://www.norvig.com/ngrams/)
 - The frequency list `count_1w.txt` obtained from the same page as `TWL06.txt`
 - Perl to build the word lists
