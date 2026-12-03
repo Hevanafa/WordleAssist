@@ -13,6 +13,9 @@ uses
   Graphics, Dialogs, StdCtrls,
   FGL, StrUtils;
 
+const
+  WordListFilename = 'words_5letters.txt';
+
 type
   TFrequencyPair = record
     term: String[5];
@@ -58,6 +61,8 @@ type
 
     procedure ShowWarning(const msg: string);
     procedure HideWarning;
+
+    procedure LoadWordList;
 
     function ValidateNotEmpty: boolean;
     function ValidateGreenTerm: boolean;
@@ -117,14 +122,7 @@ var
 begin
   WarningLabel.visible := false;
 
-  wordList := TStringList.create;
-
-  try
-    wordList.loadFromFile('words_5letters.txt');
-  except
-    on e: Exception do
-      ShowMessage('Error loading file: ' + e.message);
-  end;
+  LoadWordList;
 
   { Load the word frequency list }
 
@@ -219,6 +217,18 @@ end;
 procedure TForm1.HideWarning;
 begin
   WarningLabel.visible := false;
+end;
+
+procedure TForm1.LoadWordList;
+begin
+  wordList := TStringList.create;
+
+  try
+    wordList.LoadFromFile(WordListFilename);
+  except
+    on e: Exception do
+      ShowMessage('Error loading file: ' + e.message);
+  end;
 end;
 
 function TForm1.FindFrequency(const term: string): longword;
