@@ -63,6 +63,7 @@ type
     procedure HideWarning;
 
     procedure LoadWordList;
+    procedure LoadFrequencyList;
 
     function ValidateNotEmpty: boolean;
     function ValidateGreenTerm: boolean;
@@ -114,33 +115,11 @@ begin
 end;
 
 procedure TForm1.FormShow(Sender: TObject);
-var
-  f: text;
-  freqpair: TFrequencyPair;
-  line: string;
-  parts: array of string;
 begin
   WarningLabel.visible := false;
 
   LoadWordList;
-
-  { Load the word frequency list }
-
-  frequencyList := TFrequencyPairList.create;
-  AssignFile(f, 'freqlist_5letters.txt');
-  {$I-} reset(f); {$I+}
-
-  while not eof(f) do begin
-    readln(f, line);
-    parts := line.Split(#9);
-
-    freqpair.term := upcase(parts[0]);
-    freqpair.frequency := StrToInt(parts[1]);
-
-    frequencyList.Add(freqpair)
-  end;
-
-  CloseFile(f);
+  LoadFrequencyList;
 end;
 
 procedure TForm1.Label1Click(Sender: TObject);
@@ -229,6 +208,31 @@ begin
     on e: Exception do
       ShowMessage('Error loading file: ' + e.message);
   end;
+end;
+
+procedure TForm1.LoadFrequencyList;
+var
+  f: text;
+  freqpair: TFrequencyPair;
+  line: string;
+  pair: array of string;
+begin
+  frequencyList := TFrequencyPairList.create;
+
+  AssignFile(f, 'freqlist_5letters.txt');
+  {$I-} reset(f); {$I+}
+
+  while not eof(f) do begin
+    readln(f, line);
+    pair := line.Split(#9);
+
+    freqpair.term := UpperCase(pair[0]);
+    freqpair.frequency := StrToInt(pair[1]);
+
+    frequencyList.Add(freqpair)
+  end;
+
+  CloseFile(f);
 end;
 
 function TForm1.FindFrequency(const term: string): longword;
