@@ -311,6 +311,8 @@ begin
     end;
   end;
 
+  { MessageDlg('Included letters', includedLetters, TMsgDlgType.mtInformation, [TMsgDlgBtn.mbYes], ''); }
+
   { Validate conflicting letters }
 
   conflictingLetters := '';
@@ -349,6 +351,17 @@ begin
 
     if skip then
       currentWordList.Delete(wordListIdx);
+  end;
+
+  { Included letters }
+
+  for wordListIdx := currentWordList.count - 1 downto 0 do begin
+    for c in includedLetters do begin
+      if pos(c, currentWordList[wordListIdx]) = 0 then begin
+        currentWordList.Delete(wordListIdx);
+        break
+      end;
+    end;
   end;
 
   { Excluded letters }
