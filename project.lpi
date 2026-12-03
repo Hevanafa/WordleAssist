@@ -7,10 +7,13 @@
       <SessionStorage Value="InProjectDir"/>
       <Title Value="WordleAssist"/>
       <Scaled Value="True"/>
+      <UseAppBundle Value="False"/>
       <ResourceType Value="res"/>
       <UseXPManifest Value="True"/>
       <XPManifest>
         <DpiAware Value="True"/>
+        <TextName Value="com.hevanafa.wordleassist"/>
+        <TextDesc Value=""/>
       </XPManifest>
       <Icon Value="0"/>
     </General>
