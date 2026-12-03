@@ -448,18 +448,20 @@ begin
 
     sortedFrequencyList.Sort(@CompareFrequencyPair);
 
-    for wordListIdx:=0 to sortedFrequencyList.count-1 do
+    for wordListIdx := 0 to sortedFrequencyList.count-1 do
       currentWordList[wordListIdx] := format(
-        '%s  (%d)',
-        [sortedFrequencyList[wordListIdx].term, sortedFrequencyList[wordListIdx].frequency]);
+        '%s  (%d)', [
+          sortedFrequencyList[wordListIdx].term,
+          sortedFrequencyList[wordListIdx].frequency
+        ]);
 
     FreeAndNil(sortedFrequencyList)
   end;
 
   { Result }
 
-  ResultCountLabel.caption := 'Found ' + intToStr(currentWordList.count) + ' words';
-  ResultsMemo.lines.addStrings(currentWordList);
+  ResultCountLabel.caption := 'Found ' + IntToStr(currentWordList.count) + ' words';
+  ResultsMemo.lines.AddStrings(currentWordList);
 
   FreeAndNil(currentWordList);
 end;
