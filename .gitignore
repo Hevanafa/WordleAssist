@@ -6,9 +6,9 @@ dist/
 *.lps
 *.dbg
 
-# Word lists
-# TWL06.txt
-# count_1w.txt
+# Word lists from https://www.norvig.com/ngrams/
+TWL06.txt
+count_1w.txt
 
 # Processed word lists
 words_5letters.txt
