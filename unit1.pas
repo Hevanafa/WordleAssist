@@ -90,17 +90,6 @@ end;
 
 { TForm1 }
 
-procedure TForm1.FormCreate(Sender: TObject);
-begin
-
-end;
-
-procedure TForm1.FormClose(Sender: TObject; var CloseAction: TCloseAction);
-begin
-  FreeAndNil(wordList);
-  FreeAndNil(frequencyList);
-end;
-
 procedure TForm1.ClearAllButtonClick(Sender: TObject);
 begin
   GreenEdit.clear;
@@ -114,14 +103,6 @@ begin
   MisplacedEdit5.clear;
 
   HideWarning
-end;
-
-procedure TForm1.FormShow(Sender: TObject);
-begin
-  WarningLabel.visible := false;
-
-  LoadWordList;
-  LoadFrequencyList;
 end;
 
 procedure TForm1.Label1Click(Sender: TObject);
@@ -483,6 +464,26 @@ begin
   ResultsMemo.lines.AddStrings(currentWordList);
 
   FreeAndNil(currentWordList);
+end;
+
+
+procedure TForm1.FormCreate(Sender: TObject);
+begin
+
+end;
+
+procedure TForm1.FormClose(Sender: TObject; var CloseAction: TCloseAction);
+begin
+  FreeAndNil(wordList);
+  FreeAndNil(frequencyList);
+end;
+
+procedure TForm1.FormShow(Sender: TObject);
+begin
+  WarningLabel.visible := false;
+
+  LoadWordList;
+  LoadFrequencyList;
 end;
 
 end.
