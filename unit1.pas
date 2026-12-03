@@ -15,6 +15,7 @@ uses
 
 const
   WordListFilename = 'words_5letters.txt';
+  FrequencyListFilename = 'freqlist_5letters.txt';
 
 type
   TFrequencyPair = record
@@ -200,23 +201,28 @@ begin
 end;
 
 procedure TForm1.LoadWordList;
+var
+  a: longint;
 begin
   wordList := TStringList.create;
 
-  try
-    wordList.LoadFromFile(WordListFilename);
-  except
-    on e: Exception do begin
-      MessageDlg(
-        'Fatal Error',
-        'Error loading file: ' + e.message,
-        TMsgDlgType.mtError,
-        [TMsgDlgBtn.mbAbort],
-        '');
+  if not FileExists(WordListFilename) then begin
+    MessageDlg(
+      'Fatal Error',
+      'Couldn''t find the file: ' + WordListFilename,
+      TMsgDlgType.mtError,
+      [TMsgDlgBtn.mbAbort],
+      '');
 
-      Halt(1)
-    end;
+    Halt(1)
   end;
+
+  wordList.LoadFromFile(WordListFilename);
+
+  if wordList.Count > 0 then
+    for a:=wordList.Count - 1 downto 0 do
+      if length(wordList[a]) = 0 then
+        wordList.Delete(a);
 end;
 
 procedure TForm1.LoadFrequencyList;
@@ -228,7 +234,7 @@ var
 begin
   frequencyList := TFrequencyPairList.create;
 
-  AssignFile(f, 'freqlist_5letters.txt');
+  AssignFile(f, FrequencyListFilename);
   {$I-} reset(f); {$I+}
 
   while not eof(f) do begin
