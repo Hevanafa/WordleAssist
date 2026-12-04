@@ -373,7 +373,9 @@ begin
   if conflictingLetters <> '' then
     ShowWarning(
       'Warning: Letters ' + conflictingLetters + ' are both excluded ' +
-      'and included. Results may be unexpected.');
+      'and included.  Results may be unexpected.');
+
+  { Begin list processing }
 
   currentWordList := TStringList.create;
   currentWordList.assign(wordList);
@@ -399,74 +401,80 @@ begin
 
   { Included letters }
 
-  for wordListIdx := currentWordList.count - 1 downto 0 do begin
-    for c in includedLetters do begin
-      if pos(c, currentWordList[wordListIdx]) = 0 then begin
-        currentWordList.Delete(wordListIdx);
-        break
+  if currentWordList.count > 0 then begin
+    for wordListIdx := currentWordList.count - 1 downto 0 do begin
+      for c in includedLetters do begin
+        if pos(c, currentWordList[wordListIdx]) = 0 then begin
+          currentWordList.Delete(wordListIdx);
+          break
+        end;
       end;
     end;
   end;
 
   { Excluded letters }
 
-  for wordListIdx := currentWordList.Count - 1 downto 0 do begin
-    for c in excludedLetters do begin
-      if pos(c, currentWordList[wordListIdx]) > 0 then begin
-        currentWordList.Delete(wordListIdx);
-        break
+  if currentWordList.count > 0 then begin
+    for wordListIdx := currentWordList.Count - 1 downto 0 do begin
+      for c in excludedLetters do begin
+        if pos(c, currentWordList[wordListIdx]) > 0 then begin
+          currentWordList.Delete(wordListIdx);
+          break
+        end;
       end;
     end;
   end;
 
   { Misplaced letters }
 
-  for wordListIdx := currentWordList.count - 1 downto 0 do begin
-    found := false;
+  if currentWordList.Count > 0 then begin
+    for wordListIdx := currentWordList.count - 1 downto 0 do begin
+      found := false;
 
-    for c in UpperCase(MisplacedEdit1.text) do begin
-      if currentWordList[wordListIdx][1] = c then begin
-        currentWordList.Delete(wordListIdx);
-        found := true;
-        break
+      for c in UpperCase(MisplacedEdit1.text) do begin
+        if currentWordList[wordListIdx][1] = c then begin
+          currentWordList.Delete(wordListIdx);
+          found := true;
+          break
+        end;
       end;
-    end;
 
-    if found then continue;
+      if found then continue;
 
-    for c in UpperCase(MisplacedEdit2.text) do begin
-      if currentWordList[wordListIdx][2] = c then begin
-        currentWordList.Delete(wordListIdx);
-        found := true;
-        break
+      for c in UpperCase(MisplacedEdit2.text) do begin
+        if currentWordList[wordListIdx][2] = c then begin
+          currentWordList.Delete(wordListIdx);
+          found := true;
+          break
+        end;
       end;
-    end;
 
-    if found then continue;
+      if found then continue;
 
-    for c in UpperCase(MisplacedEdit3.text) do begin
-      if currentWordList[wordListIdx][3] = c then begin
-        currentWordList.Delete(wordListIdx);
-        found := true;
-        break
+      for c in UpperCase(MisplacedEdit3.text) do begin
+        if currentWordList[wordListIdx][3] = c then begin
+          currentWordList.Delete(wordListIdx);
+          found := true;
+          break
+        end;
       end;
-    end;
 
-    if found then continue;
+      if found then continue;
 
-    for c in UpperCase(MisplacedEdit4.text) do begin
-      if currentWordList[wordListIdx][4] = c then begin
-        currentWordList.Delete(wordListIdx);
-        found := true;
-        break
+      for c in UpperCase(MisplacedEdit4.text) do begin
+        if currentWordList[wordListIdx][4] = c then begin
+          currentWordList.Delete(wordListIdx);
+          found := true;
+          break
+        end;
       end;
+
+      if found then continue;
+
+      for c in UpperCase(MisplacedEdit5.text) do
+        if currentWordList[wordListIdx][5] = c then
+          currentWordList.Delete(wordListIdx);
     end;
-
-    if found then continue;
-
-    for c in UpperCase(MisplacedEdit5.text) do
-      if currentWordList[wordListIdx][5] = c then
-        currentWordList.Delete(wordListIdx);
   end;
 
   { Apply the frequency list }
