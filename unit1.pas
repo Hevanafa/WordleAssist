@@ -31,7 +31,7 @@ type
     { class operator =(a, b: TFrequencyPair): boolean; }
   end;
 
-  TFrequencyPairList = specialize TFPGList<TFrequencyPair>;
+  TFrequencyPairList = specialize TFPGObjectList<TFrequencyPair>;
 
   { TForm1 }
 
@@ -238,17 +238,16 @@ begin
     exit
   end;
 
-  frequencyList := TFrequencyPairList.create;
+  frequencyList := TFrequencyPairList.create(true);
 
   AssignFile(f, path);
   {$I-} reset(f); {$I+}
 
   while not eof(f) do begin
     readln(f, line);
-    pair := line.Split(#9);
 
-    freqpair.term := UpperCase(pair[0]);
-    freqpair.frequency := StrToInt(pair[1]);
+    pair := line.Split(#9);
+    freqpair := TFrequencyPair.Create(pair[0], StrToInt(pair[1]));
 
     frequencyList.Add(freqpair)
   end;
@@ -463,11 +462,14 @@ begin
   { Apply the frequency list }
 
   if useFrequencyList and (currentWordList.Count > 0) then begin
-    sortedFrequencyList := TFrequencyPairList.create;
+    sortedFrequencyList := TFrequencyPairList.create(true);
 
     for wordListIdx:=0 to currentWordList.count-1 do begin
-      freqpair.term := currentWordList[wordListIdx];
-      freqpair.frequency := FindFrequency(currentWordList[wordListIdx]);
+      freqpair := TFrequencyPair.create(
+        currentWordList[wordListIdx],
+        FindFrequency(currentWordList[wordListIdx])
+      );
+
       sortedFrequencyList.Add(freqpair)
     end;
 
