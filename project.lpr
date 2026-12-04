@@ -1,4 +1,4 @@
-program project;
+program WordleAssist;
 
 {$mode objfpc}{$H+}
 
@@ -10,7 +10,7 @@ uses
   athreads,
   {$ENDIF}
   Interfaces, // this includes the LCL widgetset
-  Forms, unit1
+  Forms, Unit1, Unit2
   { you can add units after this };
 
 {$R *.res}
@@ -20,7 +20,8 @@ begin
   Application.Title:='WordleAssist';
   Application.Scaled:=True;
   Application.Initialize;
-  Application.CreateForm(TForm1, Form1);
+  Application.CreateForm(TMainForm, Form1);
+  Application.CreateForm(THowToForm, Form2);
   Application.Run;
 end.
 

@@ -30,9 +30,9 @@ type
 
   TFrequencyPairList = specialize TFPGObjectList<TFrequencyPair>;
 
-  { TForm1 }
+  { TMainForm }
 
-  TForm1 = class(TForm)
+  TMainForm = class(TForm)
     Label3:TLabel;
     MisplacedEdit1:TEdit;
     MisplacedEdit2:TEdit;
@@ -82,7 +82,7 @@ type
   end;
 
 var
-  Form1: TForm1;
+  Form1: TMainForm;
 
 implementation
 
@@ -94,9 +94,9 @@ begin
   self.frequency := aFrequency;
 end;
 
-{ TForm1 }
+{ TMainForm }
 
-procedure TForm1.ClearAllButtonClick(Sender: TObject);
+procedure TMainForm.ClearAllButtonClick(Sender: TObject);
 begin
   GreenEdit.clear;
   ExcludesEdit.clear;
@@ -111,22 +111,22 @@ begin
   HideWarning
 end;
 
-procedure TForm1.Label1Click(Sender: TObject);
+procedure TMainForm.Label1Click(Sender: TObject);
 begin
   GreenEdit.SetFocus;
 end;
 
-procedure TForm1.Label2Click(Sender:TObject);
+procedure TMainForm.Label2Click(Sender:TObject);
 begin
   MisplacedEdit1.SetFocus;
 end;
 
-procedure TForm1.Label4Click(Sender: TObject);
+procedure TMainForm.Label4Click(Sender: TObject);
 begin
   ExcludesEdit.SetFocus;
 end;
 
-function TForm1.ValidateNotEmpty: boolean;
+function TMainForm.ValidateNotEmpty: boolean;
 begin
   ValidateNotEmpty :=
     (GreenEdit.text <> '')
@@ -137,7 +137,7 @@ begin
     or (MisplacedEdit5.text <> '')
 end;
 
-function TForm1.ValidateGreenTerm: boolean;
+function TMainForm.ValidateGreenTerm: boolean;
 var
   c: char;
 begin
@@ -150,7 +150,7 @@ begin
     end;
 end;
 
-function TForm1.ValidateLettersOnly(const edit: TEdit): boolean;
+function TMainForm.ValidateLettersOnly(const edit: TEdit): boolean;
 var
   c: char;
 begin
@@ -163,7 +163,7 @@ begin
     end;
 end;
 
-procedure TForm1.AssertLettersOnly(const edit: TEdit);
+procedure TMainForm.AssertLettersOnly(const edit: TEdit);
 begin
   if not ValidateLettersOnly(edit) then begin
     ShowMessage('Only letters are allowed');
@@ -171,7 +171,7 @@ begin
   end;
 end;
 
-procedure TForm1.ShowWarning(const msg: string);
+procedure TMainForm.ShowWarning(const msg: string);
 begin
   WarningLabel.caption := msg;
   WarningLabel.visible := true;
@@ -182,12 +182,12 @@ begin
   WarningLabel.height := GuideLabel.height
 end;
 
-procedure TForm1.HideWarning;
+procedure TMainForm.HideWarning;
 begin
   WarningLabel.visible := false;
 end;
 
-procedure TForm1.LoadWordList(const path: string);
+procedure TMainForm.LoadWordList(const path: string);
 var
   a: longint;
 begin
@@ -219,7 +219,7 @@ begin
     end;
 end;
 
-procedure TForm1.LoadFrequencyList;
+procedure TMainForm.LoadFrequencyList;
 var
   path: string;
   f: text;
@@ -264,7 +264,7 @@ begin
     ''); }
 end;
 
-function TForm1.FindFrequency(const term: string): longword;
+function TMainForm.FindFrequency(const term: string): longword;
 var
   item: TFrequencyPair;
 begin
@@ -287,7 +287,7 @@ begin
     result := 0;
 end;
 
-procedure TForm1.SearchButtonClick(Sender: TObject);
+procedure TMainForm.SearchButtonClick(Sender: TObject);
 var
   correctLetters,
   includedLetters,
@@ -504,7 +504,7 @@ begin
   FreeAndNil(currentWordList);
 end;
 
-function TForm1.ExeRelative(const filename: string): string;
+function TMainForm.ExeRelative(const filename: string): string;
 begin
   ExeRelative := ConcatPaths([
     ExtractFilePath(Application.ExeName),
@@ -512,13 +512,13 @@ begin
   ])
 end;
 
-procedure TForm1.FormClose(Sender: TObject; var CloseAction: TCloseAction);
+procedure TMainForm.FormClose(Sender: TObject; var CloseAction: TCloseAction);
 begin
   FreeAndNil(wordList);
   FreeAndNil(frequencyList);
 end;
 
-procedure TForm1.FormShow(Sender: TObject);
+procedure TMainForm.FormShow(Sender: TObject);
 begin
   WarningLabel.visible := false;
 
