@@ -26,9 +26,6 @@ type
     frequency: longword;
 
     constructor Create(const aTerm: string; const aFrequency: longword);
-
-    { TODO: Implement Equals function }
-    { class operator =(a, b: TFrequencyPair): boolean; }
   end;
 
   TFrequencyPairList = specialize TFPGObjectList<TFrequencyPair>;
@@ -67,11 +64,12 @@ type
     wordList: TStringList;
     frequencyList: TFrequencyPairList;
 
-    function ExeRelative(const filename:string):string;
+    function ExeRelative(const filename: string): string;
+
     procedure ShowWarning(const msg: string);
     procedure HideWarning;
 
-    procedure LoadWordList;
+    procedure LoadWordList(const path: string);
     procedure LoadFrequencyList;
 
     function ValidateNotEmpty: boolean;
@@ -95,11 +93,6 @@ begin
   self.term := aTerm;
   self.frequency := aFrequency;
 end;
-
-{ class operator TFrequencyPair.= (a, b: TFrequencyPair): boolean;
-begin
-  result := (a.term = b.term) and (a.frequency = b.frequency)
-end; }
 
 { TForm1 }
 
