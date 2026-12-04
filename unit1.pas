@@ -257,13 +257,13 @@ begin
 
   CloseFile(f);
 
-  MessageDlg(
+  { MessageDlg(
     '',
     format('Loaded %d frequency pairs', [frequencyList.count]) + LineEnding +
     '2nd item: ' + frequencyList[1].term + ' - ' + inttostr(frequencyList[1].frequency),
     TMsgDlgType.mtInformation,
     [TMsgDlgBtn.mbOK],
-    '');
+    ''); }
 end;
 
 function TForm1.FindFrequency(const term: string): longword;
