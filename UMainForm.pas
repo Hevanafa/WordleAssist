@@ -1,17 +1,14 @@
 unit UMainForm;
 
 {$Mode ObjFPC}
-{$H+}
-{$J-}
-{$ModeSwitch AdvancedRecords}
-{$Notes OFF}
+{$H+}{$J-}
+{Notes OFF}
 
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls,
-  Graphics, Dialogs, StdCtrls,
-  FGL, StrUtils;
+  Classes, SysUtils, FGL, StrUtils,
+  Forms, Controls, Graphics, Dialogs, StdCtrls;
 
 const
   WordListFilename = 'words_5letters.txt';

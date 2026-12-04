@@ -6,7 +6,8 @@ unit UHowTo;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs;
+  Classes, SysUtils,
+  Forms, Controls, Graphics, Dialogs;
 
 type
   THowToForm = class(TForm)
