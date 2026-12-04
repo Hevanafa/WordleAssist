@@ -194,13 +194,10 @@ begin
   WarningLabel.visible := false;
 end;
 
-procedure TForm1.LoadWordList;
+procedure TForm1.LoadWordList(const path: string);
 var
   a: longint;
-  path: string;
 begin
-  path := ExeRelative(WordListFilename);
-
   if not FileExists(path) then begin
     MessageDlg(
       'Fatal Error',
@@ -211,6 +208,9 @@ begin
 
     Halt(1)
   end;
+
+  if assigned(wordlist) then
+    wordList.Free;
 
   wordList := TStringList.create;
   wordList.LoadFromFile(path);
@@ -529,7 +529,7 @@ procedure TForm1.FormShow(Sender: TObject);
 begin
   WarningLabel.visible := false;
 
-  LoadWordList;
+  LoadWordList(ExeRelative(WordListFilename));
   LoadFrequencyList;
 end;
 
