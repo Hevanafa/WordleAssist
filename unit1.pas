@@ -253,6 +253,8 @@ begin
   end;
 
   CloseFile(f);
+
+  MessageDlg('', format('Loaded %d frequency pairs', [frequencyList.count]), TMsgDlgType.mtInformation, [TMsgDlgBtn.mbOK], '');
 end;
 
 function TForm1.FindFrequency(const term: string): longword;
@@ -294,7 +296,7 @@ var
   currentWordList: TStringList;
 
   useFrequencyList: boolean;
-  freqpair: TFrequencyPair;
+  tempFreqPair: TFrequencyPair;
   sortedFrequencyList: TFrequencyPairList;
 begin
   HideWarning;
@@ -464,13 +466,13 @@ begin
   if useFrequencyList and (currentWordList.Count > 0) then begin
     sortedFrequencyList := TFrequencyPairList.create(true);
 
-    for wordListIdx:=0 to currentWordList.count-1 do begin
-      freqpair := TFrequencyPair.create(
+    for wordListIdx := 0 to currentWordList.count-1 do begin
+      tempFreqPair := TFrequencyPair.create(
         currentWordList[wordListIdx],
         FindFrequency(currentWordList[wordListIdx])
       );
 
-      sortedFrequencyList.Add(freqpair)
+      sortedFrequencyList.Add(tempFreqPair)
     end;
 
     sortedFrequencyList.Sort(@CompareFrequencyPair);
