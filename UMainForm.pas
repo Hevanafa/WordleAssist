@@ -8,7 +8,8 @@ interface
 
 uses
   Classes, SysUtils, FGL, StrUtils,
-  Forms, Controls, Graphics, Dialogs, StdCtrls;
+  Forms, Controls, Graphics, Dialogs, StdCtrls,
+  UHowTo;
 
 const
   WordListFilename = 'words_5letters.txt';
@@ -48,6 +49,7 @@ type
     ExcludesEdit: TEdit;
     GreenEdit: TEdit;
     ResultsMemo: TMemo;
+    procedure Button1Click(Sender:TObject);
     procedure ClearAllButtonClick(Sender: TObject);
     procedure Label1Click(Sender: TObject);
     procedure Label2Click(Sender:TObject);
@@ -60,6 +62,8 @@ type
   private
     wordList: TStringList;
     frequencyList: TFrequencyPairList;
+
+    HowToForm: THowToForm;
 
     function ExeRelative(const filename: string): string;
 
@@ -106,6 +110,11 @@ begin
   MisplacedEdit5.clear;
 
   HideWarning
+end;
+
+procedure TMainForm.Button1Click(Sender:TObject);
+begin
+  HowToForm.Show;
 end;
 
 procedure TMainForm.Label1Click(Sender: TObject);
@@ -172,11 +181,6 @@ procedure TMainForm.ShowWarning(const msg: string);
 begin
   WarningLabel.caption := msg;
   WarningLabel.visible := true;
-
-  WarningLabel.top := GuideLabel.top;
-  WarningLabel.left := GuideLabel.left;
-  WarningLabel.width := GuideLabel.width;
-  WarningLabel.height := GuideLabel.height
 end;
 
 procedure TMainForm.HideWarning;
@@ -517,6 +521,7 @@ end;
 
 procedure TMainForm.FormShow(Sender: TObject);
 begin
+  HowToForm := THowToForm.create(self);
   WarningLabel.visible := false;
 
   LoadWordList(ExeRelative(WordListFilename));

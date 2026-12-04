@@ -1,16 +1,10 @@
 program WordleAssist;
 
-{$mode objfpc}{$H+}
+{$Mode ObjFPC}{$H+}
 
 uses
-  {$IFDEF UNIX}
-  cthreads,
-  {$ENDIF}
-  {$IFDEF HASAMIGA}
-  athreads,
-  {$ENDIF}
   Interfaces, // this includes the LCL widgetset
-  Forms, UMainForm, UHowTo
+  Forms, UMainForm
   { you can add units after this };
 
 {$R *.res}
@@ -21,7 +15,7 @@ begin
   Application.Scaled:=True;
   Application.Initialize;
   Application.CreateForm(TMainForm, MainForm);
-  Application.CreateForm(THowToForm, HowToForm);
+  { Application.CreateForm(THowToForm, HowToForm); }
   Application.Run;
 end.
 

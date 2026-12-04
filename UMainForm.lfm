@@ -637,5 +637,6 @@ object MainForm: TMainForm
     Anchors = [akTop, akRight]
     Caption = 'Show help'
     TabOrder = 11
+    OnClick = Button1Click
   end
 end
