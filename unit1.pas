@@ -215,10 +215,15 @@ begin
   wordList := TStringList.create;
   wordList.LoadFromFile(path);
 
+  { Normalise entries }
+
   if wordList.Count > 0 then
-    for a:=wordList.Count - 1 downto 0 do
+    for a := wordList.Count - 1 downto 0 do begin
+      wordList[a] := uppercase(trim(wordList[a]));
+
       if length(wordList[a]) = 0 then
         wordList.Delete(a);
+    end;
 end;
 
 procedure TForm1.LoadFrequencyList;
