@@ -1,4 +1,4 @@
-unit Unit2;
+unit UHowTo;
 
 {$Mode ObjFPC}
 {$H+}{$J-}
@@ -17,7 +17,7 @@ type
   end;
 
 var
-  Form2: THowToForm;
+  HowToForm: THowToForm;
 
 implementation
 

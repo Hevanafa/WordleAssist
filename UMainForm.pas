@@ -1,4 +1,4 @@
-unit Unit1;
+unit UMainForm;
 
 {$Mode ObjFPC}
 {$H+}
@@ -82,7 +82,7 @@ type
   end;
 
 var
-  Form1: TMainForm;
+  MainForm: TMainForm;
 
 implementation
 

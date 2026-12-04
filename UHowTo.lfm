@@ -1,8 +1,8 @@
-object Form2: TForm2
+object HowToForm: THowToForm
   Left = 366
   Height = 240
   Top = 250
   Width = 320
-  Caption = 'Form2'
+  Caption = 'HowToForm'
   LCLVersion = '4.6.0.0'
 end

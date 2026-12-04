@@ -10,7 +10,7 @@ uses
   athreads,
   {$ENDIF}
   Interfaces, // this includes the LCL widgetset
-  Forms, Unit1, Unit2
+  Forms, UMainForm, UHowTo
   { you can add units after this };
 
 {$R *.res}
@@ -20,8 +20,8 @@ begin
   Application.Title:='WordleAssist';
   Application.Scaled:=True;
   Application.Initialize;
-  Application.CreateForm(TMainForm, Form1);
-  Application.CreateForm(THowToForm, Form2);
+  Application.CreateForm(TMainForm, MainForm);
+  Application.CreateForm(THowToForm, HowToForm);
   Application.Run;
 end.
 
