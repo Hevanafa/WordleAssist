@@ -39,7 +39,6 @@ type
     FrequencyListCheck: TCheckBox;
     ClearAllButton: TButton;
     Label1: TLabel;
-    GuideLabel: TLabel;
     Label2:TLabel;
     WarningLabel: TLabel;
     Label4: TLabel;

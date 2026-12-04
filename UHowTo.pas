@@ -7,10 +7,14 @@ interface
 
 uses
   Classes, SysUtils,
-  Forms, Controls, Graphics, Dialogs;
+  Forms, Controls, Graphics, Dialogs,StdCtrls;
 
 type
+
+  { THowToForm }
+
   THowToForm = class(TForm)
+    Label1:TLabel;
   private
 
   public

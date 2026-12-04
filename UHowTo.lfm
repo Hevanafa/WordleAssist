@@ -1,8 +1,22 @@
 object HowToForm: THowToForm
   Left = 366
-  Height = 240
+  Height = 258
   Top = 250
-  Width = 320
+  Width = 336
+  BorderIcons = [biSystemMenu]
+  BorderStyle = bsSingle
   Caption = 'HowToForm'
+  ClientHeight = 258
+  ClientWidth = 336
   LCLVersion = '4.6.0.0'
+  object Label1: TLabel
+    Left = 8
+    Height = 234
+    Top = 12
+    Width = 320
+    Anchors = [akTop, akLeft, akRight, akBottom]
+    AutoSize = False
+    Caption = 'Correct letters:'#13#10'Use underscores if you''re not sure what letter it is'#13#10#13#10'Examples:'#13#10'_I_C'#13#10'_A_E_'#13#10'H_I'#13#10#13#10'Uppercase or lowercase? Doesn''t matter'#13#10#13#10'Misplaced letters: Letters in yellow'#13#10'The word has that letter but the letter is at a wrong position'#13#10#13#10'Excluded letters: Letters in grey'
+    WordWrap = True
+  end
 end

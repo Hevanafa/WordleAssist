@@ -1,12 +1,12 @@
 object MainForm: TMainForm
   Left = 440
-  Height = 347
+  Height = 377
   Top = 200
   Width = 480
   BorderIcons = [biSystemMenu, biMinimize]
   BorderStyle = bsSingle
   Caption = 'Wordle Assist'
-  ClientHeight = 347
+  ClientHeight = 377
   ClientWidth = 480
   Icon.Data = {
     2F3B00000000010005000000000001001800D906000056000000101000000100
@@ -504,7 +504,7 @@ object MainForm: TMainForm
   end
   object ResultsMemo: TMemo
     Left = 8
-    Height = 160
+    Height = 168
     Top = 152
     Width = 184
     ScrollBars = ssVertical
@@ -522,7 +522,7 @@ object MainForm: TMainForm
   object ResultCountLabel: TLabel
     Left = 8
     Height = 15
-    Top = 324
+    Top = 354
     Width = 53
     Anchors = [akLeft, akBottom]
     Caption = 'Welcome!'
@@ -535,15 +535,6 @@ object MainForm: TMainForm
     Caption = '&Correct Letters'
     OnClick = Label1Click
   end
-  object GuideLabel: TLabel
-    Left = 288
-    Height = 304
-    Top = 8
-    Width = 184
-    AutoSize = False
-    Caption = 'Correct letters:'#13#10'Use underscores if you''re not sure what letter it is'#13#10#13#10'Examples:'#13#10'_I_C'#13#10'_A_E_'#13#10'H_I'#13#10#13#10'Uppercase or lowercase? Doesn''t matter'#13#10#13#10'Misplaced letters: Letters in yellow'#13#10'The word has that letter but the letter is at a wrong position'#13#10#13#10'Excluded letters: Letters in grey'
-    WordWrap = True
-  end
   object Label4: TLabel
     Left = 16
     Height = 15
@@ -555,16 +546,16 @@ object MainForm: TMainForm
   object ClearAllButton: TButton
     Left = 200
     Height = 25
-    Top = 288
+    Top = 295
     Width = 75
     Caption = 'Clear all'
     TabOrder = 10
     OnClick = ClearAllButtonClick
   end
   object WarningLabel: TLabel
-    Left = 288
+    Left = 8
     Height = 15
-    Top = 276
+    Top = 332
     Width = 184
     AutoSize = False
     Caption = 'WarningLabel'
@@ -629,7 +620,7 @@ object MainForm: TMainForm
   object Label3: TLabel
     Left = 200
     Height = 15
-    Top = 324
+    Top = 354
     Width = 272
     Alignment = taRightJustify
     Anchors = [akRight, akBottom]
