@@ -554,18 +554,6 @@ object MainForm: TMainForm
     TabOrder = 10
     OnClick = ClearAllButtonClick
   end
-  object WarningLabel: TLabel
-    Left = 8
-    Height = 15
-    Top = 332
-    Width = 184
-    AutoSize = False
-    Caption = 'WarningLabel'
-    Color = clYellow
-    ParentColor = False
-    Transparent = False
-    WordWrap = True
-  end
   object FrequencyListCheck: TCheckBox
     Left = 16
     Height = 19
@@ -638,5 +626,18 @@ object MainForm: TMainForm
     Caption = 'Show help'
     TabOrder = 11
     OnClick = Button1Click
+  end
+  object WarningLabel: TLabel
+    Left = 8
+    Height = 22
+    Top = 328
+    Width = 285
+    Anchors = [akLeft, akBottom]
+    AutoSize = False
+    Caption = 'WarningLabel'
+    Color = clYellow
+    ParentColor = False
+    Transparent = False
+    WordWrap = True
   end
 end

@@ -181,6 +181,13 @@ procedure TMainForm.ShowWarning(const msg: string);
 begin
   WarningLabel.caption := msg;
   WarningLabel.visible := true;
+
+  {
+  WarningLabel.Top := ResultsMemo.Top;
+  WarningLabel.Left := ResultsMemo.Left;
+  WarningLabel.Width := ResultsMemo.Width;
+  WarningLabel.Height := 60;
+  }
 end;
 
 procedure TMainForm.HideWarning;
