@@ -18,11 +18,17 @@ const
   FrequencyListFilename = 'freqlist_5letters.txt';
 
 type
-  TFrequencyPair = record
+
+  { TFrequencyPair }
+
+  TFrequencyPair = class
     term: String[5];
     frequency: longword;
 
-    class operator =(a, b: TFrequencyPair): boolean;
+    constructor Create(const aTerm: string; const aFrequency: longword);
+
+    { TODO: Implement Equals function }
+    { class operator =(a, b: TFrequencyPair): boolean; }
   end;
 
   TFrequencyPairList = specialize TFPGList<TFrequencyPair>;
@@ -84,10 +90,16 @@ implementation
 
 {$R *.lfm}
 
-class operator TFrequencyPair.= (a, b: TFrequencyPair): boolean;
+constructor TFrequencyPair.Create(const aTerm: string; const aFrequency: longword);
+begin
+  self.term := aTerm;
+  self.frequency := aFrequency;
+end;
+
+{ class operator TFrequencyPair.= (a, b: TFrequencyPair): boolean;
 begin
   result := (a.term = b.term) and (a.frequency = b.frequency)
-end;
+end; }
 
 { TForm1 }
 
