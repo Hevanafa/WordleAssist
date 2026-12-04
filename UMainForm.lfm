@@ -1,13 +1,13 @@
 object MainForm: TMainForm
   Left = 440
-  Height = 377
+  Height = 383
   Top = 200
-  Width = 480
+  Width = 385
   BorderIcons = [biSystemMenu, biMinimize]
   BorderStyle = bsSingle
   Caption = 'Wordle Assist'
-  ClientHeight = 377
-  ClientWidth = 480
+  ClientHeight = 383
+  ClientWidth = 385
   Icon.Data = {
     2F3B00000000010005000000000001001800D906000056000000101000000100
     1800680300002F070000181800000100180048070000970A0000202000000100
@@ -506,7 +506,8 @@ object MainForm: TMainForm
     Left = 8
     Height = 168
     Top = 152
-    Width = 184
+    Width = 368
+    Anchors = [akTop, akLeft, akRight, akBottom]
     ScrollBars = ssVertical
     TabOrder = 9
   end
@@ -522,7 +523,7 @@ object MainForm: TMainForm
   object ResultCountLabel: TLabel
     Left = 8
     Height = 15
-    Top = 354
+    Top = 360
     Width = 53
     Anchors = [akLeft, akBottom]
     Caption = 'Welcome!'
@@ -544,10 +545,11 @@ object MainForm: TMainForm
     OnClick = Label4Click
   end
   object ClearAllButton: TButton
-    Left = 200
+    Left = 302
     Height = 25
-    Top = 295
+    Top = 328
     Width = 75
+    Anchors = [akTop, akRight]
     Caption = 'Clear all'
     TabOrder = 10
     OnClick = ClearAllButtonClick
@@ -618,13 +620,22 @@ object MainForm: TMainForm
     TabOrder = 5
   end
   object Label3: TLabel
-    Left = 200
+    Left = 179
     Height = 15
-    Top = 354
-    Width = 272
+    Top = 360
+    Width = 198
     Alignment = taRightJustify
     Anchors = [akRight, akBottom]
     AutoSize = False
     Caption = 'v0.3 (Dec 2026) - By Hevanafa'
+  end
+  object Button1: TButton
+    Left = 302
+    Height = 25
+    Top = 8
+    Width = 75
+    Anchors = [akTop, akRight]
+    Caption = 'Show help'
+    TabOrder = 11
   end
 end

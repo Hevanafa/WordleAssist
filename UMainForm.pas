@@ -30,6 +30,7 @@ type
   { TMainForm }
 
   TMainForm = class(TForm)
+    Button1:TButton;
     Label3:TLabel;
     MisplacedEdit1:TEdit;
     MisplacedEdit2:TEdit;
