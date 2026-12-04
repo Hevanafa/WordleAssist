@@ -247,7 +247,10 @@ begin
     readln(f, line);
 
     pair := line.Split(#9);
-    freqpair := TFrequencyPair.Create(pair[0], StrToInt(pair[1]));
+
+    freqpair := TFrequencyPair.Create(
+      UpperCase(pair[0]),
+      StrToInt(pair[1]));
 
     frequencyList.Add(freqpair)
   end;
@@ -484,7 +487,7 @@ begin
     sortedFrequencyList.Sort(@CompareFrequencyPair);
 
     for wordListIdx := 0 to sortedFrequencyList.count-1 do begin
-      if sortedFrequencyList[wordListIdx].frequency > 0 then
+      { if sortedFrequencyList[wordListIdx].frequency > 0 then }
         currentWordList[wordListIdx] := format(
           '%s  (%d)', [
             sortedFrequencyList[wordListIdx].term,
