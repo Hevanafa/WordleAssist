@@ -9,7 +9,7 @@ interface
 uses
   Classes, SysUtils, FGL, StrUtils,
   Forms, Controls, Graphics, Dialogs, StdCtrls,
-  UHowTo;
+  UHowToForm;
 
 const
   WordListFilename = 'words_5letters.txt';
